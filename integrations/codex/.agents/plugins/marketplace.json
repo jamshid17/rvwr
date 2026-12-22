@@ -1,0 +1,20 @@
+{
+  "name": "rvwr-local",
+  "interface": {
+    "displayName": "rvwr"
+  },
+  "plugins": [
+    {
+      "name": "rvwr",
+      "source": {
+        "source": "local",
+        "path": "./"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Developer tools"
+    }
+  ]
+}

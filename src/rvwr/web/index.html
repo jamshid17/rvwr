@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>rvwr · Review changes</title>
+  <link rel="icon" href="./icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./review.css">
+  <script src="./review.js" defer></script>
+</head>
+<body>
+  <header class="masthead">
+    <h1><img class="logo" src="./icon.svg" alt="" width="30" height="30"> rvwr</h1>
+    <section id="request-context" aria-label="Review request" hidden>
+      <div class="request-heading"><strong id="request-agent"></strong><span id="request-title"></span></div>
+      <div id="request-detail"></div>
+    </section>
+    <section id="demo-tools" aria-label="Design preview" hidden>
+      <strong>Design preview</strong>
+      <button id="demo-read" type="button">Mark all read</button>
+      <button id="demo-reset" type="button">Reset demo</button>
+      <span id="demo-outcome" role="status">Sample changes only.</span>
+    </section>
+    <div id="stats"></div>
+    <div class="coverage"><span id="progress">Loading…</span><progress id="bar" max="1" value="0" aria-label="Read coverage"></progress></div>
+  </header>
+  <main id="workspace">
+    <nav aria-label="Changed files"><h2>Changed files</h2><div id="files"></div></nav>
+    <section class="review" aria-label="Review">
+      <div class="toolbar">
+        <div class="filename"><strong id="filename"></strong><span id="file-status"></span></div>
+        <div class="controls">
+          <div class="switch" role="group" aria-label="Diff layout">
+            <button type="button" data-mode="unified" aria-pressed="true" title="Unified layout (Space then u)">Unified</button>
+            <button type="button" data-mode="split" aria-pressed="false" title="Split layout (Space then d)">Split</button>
+          </div>
+          <button id="comment-file" title="Comment on this file (Space then f)" disabled>Comment on file</button>
+          <button id="comment-selection" title="Comment on selected text (Space then c)" disabled>Comment on selection</button>
+        </div>
+      </div>
+      <div class="viewer-frame"><div id="viewer" tabindex="0" role="region" aria-label="Diff viewer" aria-describedby="shortcuts"></div></div>
+      <div id="shortcuts"><kbd>h</kbd><kbd>j</kbd><kbd>k</kbd><kbd>l</kbd> Move <kbd>v</kbd> Select text <kbd>V</kbd> Select lines <kbd>w</kbd><kbd>e</kbd><kbd>b</kbd> Words <kbd id="leader-key">Space</kbd> then <kbd>c</kbd> Comment <span id="pane-shortcut" hidden><kbd>Space</kbd> then <kbd>s</kbd> Switch pane</span></div>
+    </section>
+    <aside aria-label="Review comments">
+      <h2>Review comments <span id="comment-count">0</span></h2>
+      <div id="comments"><p class="muted">No comments yet.</p></div>
+    </aside>
+  </main>
+  <footer id="actions">
+    <span id="status">Visit every diff line with the cursor to approve.</span>
+    <span id="draft-status" class="muted"></span>
+    <button id="cancel" class="quiet" title="Cancel review (Space then q)" disabled>Cancel</button>
+    <button id="request" class="primary" title="Request changes (Space then r)" hidden disabled>Request changes</button>
+    <button id="request-feedback" title="Request changes with feedback (Space then Shift+R)" disabled>Request with feedback</button>
+    <button id="approve" class="primary" title="Approve review (Space then a)" disabled>Approve</button>
+  </footer>
+  <div id="composer-storage" hidden>
+    <form id="comment-form" class="composer" aria-labelledby="comment-title">
+      <h3 id="comment-title">Add comment</h3>
+      <p class="muted location" id="comment-location"></p>
+      <label for="comment-text">Comment</label>
+      <textarea id="comment-text" required rows="2"></textarea>
+      <div class="dialog-actions"><button type="button" id="dismiss-comment" title="Dismiss (Esc)">Dismiss</button><button class="primary" title="Add comment (Enter). Shift+Enter inserts a newline.">Add comment</button></div>
+    </form>
+  </div>
+  <dialog id="review-dialog" aria-labelledby="dialog-title">
+    <form method="dialog">
+      <h3 id="dialog-title">Submit review</h3>
+      <div id="summary-field" hidden><label for="summary">Overall feedback</label><textarea id="summary"></textarea></div>
+      <p id="error" role="alert"></p>
+      <div class="dialog-actions"><button id="review-back" value="back" title="Back (Esc)">Back</button><button id="submit" class="primary" type="button" title="Submit review (Ctrl+Enter or ⌘+Enter)">Submit review</button></div>
+    </form>
+  </dialog>
+</body>
+</html>
